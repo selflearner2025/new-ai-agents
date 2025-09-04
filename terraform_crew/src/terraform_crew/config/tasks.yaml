@@ -1,0 +1,26 @@
+write_terraform_task:
+  description: >
+    Write Terraform code to deploy a {resource_type} on AWS with these requirements:
+    - Region: {region}
+  #  - Security: {security_requirements}
+  #  - Other specifications: {specs}
+  expected_output: >
+    Complete Terraform configuration files (main.tf, variables.tf, outputs.tf)
+  agent: terraform_coder
+ # output_file: output/terraform.md
+
+review_terraform_task:
+  description: >
+    Review the provided Terraform code for:
+    1. Security vulnerabilities
+    2. Performance optimizations
+    3. Compliance with company standards
+    4. Adherence to Terraform best practices
+    Provide detailed feedback and required changes
+  expected_output: >
+    Detailed review report with required changes and improvements.
+  agent: terraform_reviewer
+  #output_file: output/reports.md
+  #context: [write_terraform_task]
+    
+  
